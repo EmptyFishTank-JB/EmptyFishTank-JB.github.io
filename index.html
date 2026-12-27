@@ -75,6 +75,37 @@
     .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.9rem; }
     a { color: var(--accent); text-decoration: none; border-bottom: 1px dashed var(--accent); }
     a:hover { opacity: 0.85; }
+    /* Each game's card keeps its own look, whatever the page's. ByteFall: green on black */
+    .app.bytefall {
+      --border: #1e293b;
+      --accent: #10b981;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      background-color: #15171c;
+      font-family: "Courier New", Courier, monospace, system-ui;
+    }
+    /* Mahjong Flip's card has its own look, whatever the page's: the game's wood table and ivory tiles */
+    .app.mahjong {
+      background: linear-gradient(rgba(20, 9, 4, 0.35), rgba(20, 9, 4, 0.6)), #2a1409 url("mahjong-flip/wood.jpg") center / 640px;
+      border: 1px solid #6b4a24;
+      border-left: 3px solid #d9a94e;
+      font-family: Georgia, "Times New Roman", serif;
+      text-align: center;
+    }
+    .app.mahjong h3 { color: #ffffff; font-size: 1.6rem; letter-spacing: 0.02em; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7); }
+    .app.mahjong .name { height: 2.1rem; display: block; margin: 0.15rem auto 0.4rem; }
+    .app.mahjong .tiles { width: 100%; max-width: 560px; display: block; margin: 0 auto; filter: drop-shadow(5px 8px 6px rgba(0, 0, 0, 0.6)); }
+    .app.mahjong p { color: #f8f3e4; font-size: 1.02rem; }
+    .app.mahjong .status { color: #e9c77b; }
+    .app.mahjong .links { justify-content: center; }
+    .app.mahjong .links a {
+      background: linear-gradient(#f8f3e4, #e6dcc3);
+      color: #22262a;
+      border: 0;
+      border-bottom: 5px solid #1a8061;
+      border-radius: 7px;
+      padding: 0.35rem 1.1rem;
+    }
     .contact { margin-top: 1.75rem; font-size: 0.95rem; }
     .footer {
       margin-top: 2.5rem;
@@ -96,13 +127,23 @@
 
     <section>
       <h2>Games</h2>
-      <article class="app">
+      <article class="app bytefall">
         <h3>BYTE<span>FALL</span></h3>
         <p>A decryption puzzle: drop encrypted bits, decrypt them in chains, and crack every layer before the trace completes.</p>
         <p class="status">COMING SOON TO GOOGLE PLAY</p>
         <div class="links">
           <a href="bytefall/privacy.html">Privacy policy</a>
           <a href="bytefall/terms.html">Terms and conditions</a>
+        </div>
+      </article>
+      <article class="app mahjong">
+        <h3>Mahjong Flip</h3>
+        <img class="name" src="mahjong-flip/name.png" alt="&#40635;&#23559;&#32763;&#29260;" />
+        <img class="tiles" src="mahjong-flip/tiles.png" alt="Six mahjong tiles, one of them face down" />
+        <p>A memory game with a full mahjong set: toss 144 tiles on the table, flip two, and find all the pairs. Play solo or with up to four players on one phone.</p>
+        <p class="status">COMING SOON TO GOOGLE PLAY</p>
+        <div class="links">
+          <a href="mahjong-flip/privacy.html">Privacy policy</a>
         </div>
       </article>
     </section>
